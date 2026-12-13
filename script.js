@@ -40,6 +40,7 @@ $('#hw').onclick=e=>{$('.hp').classList.toggle('col');burst(e.clientX,e.clientY,
 $('#hs').onclick=e=>{burst(e.clientX,e.clientY,70);toast('Forever young, selamanya muda di hatiku ♡')};
 // slide 5 envelope
 const LETTER=`Untuk ${BIRTHDAY_CONFIG.name}, si cantik.\n\nHappy birthday, my dearest friend. Please never think that you’re not enough just because love hasn’t been kind to you. You have so much love to give, and you deserve someone who knows how to appreciate every little thing about you.\n\nJangan pernah membandingkan diri kamu dengan seseorang dari masa lalunya, because someone choosing to go back doesn’t mean you were never worth choosing. \n\n Sometimes, people just don’t know how to value a good heart, and that’s their loss, not yours. I hope you never get tired of believing in love, but more importantly, I hope you never get tired of loving yourself. Someday, you’ll meet someone who makes you realize that love isn’t supposed to leave you questioning your worth. \n\n Until then, please remember that you’re more than enough, always have been, and always will be. I love you, and you deserve all the beautiful things this world has to offer.\n\nSelamat ulang tahun, ${BIRTHDAY_CONFIG.nickname}. ♡`;
+$('#lb').innerHTML=LETTER.split('\n\n').map(p=>`<p style="margin-bottom:10px">${p}</p>`).join('');
 $('#seal').onclick=e=>{e.stopPropagation();$('#env').classList.add('open');burst(e.clientX,e.clientY,40);$('#et').textContent='ketuk suratnya untuk membaca 📖'};
 $('#lt').onclick=e=>{if($('#env').classList.contains('open')){e.stopPropagation();$('#lm').classList.add('on');mid()}};
 $('#lx').onclick=()=>$('#lm').classList.remove('on');$('#lm').onclick=e=>{if(e.target.id=='lm')$('#lm').classList.remove('on')};
@@ -61,6 +62,12 @@ $('#lk').onclick=e=>{const l=$('#lk');l.classList.toggle('open');if(l.classList.
 $$('.cds i').forEach(i=>i.onclick=e=>{i.classList.toggle('off');if(i.classList.contains('off'))toast('Satu doa lagi terkirim 🕯️')});
 // draggable stickers
 $$('.dg').forEach(e=>{let sx,sy,ox,oy;e.onpointerdown=v=>{v.stopPropagation();e.setPointerCapture(v.pointerId);sx=v.clientX;sy=v.clientY;ox=e.offsetLeft;oy=e.offsetTop;e.style.right='auto';e.style.bottom='auto';e.style.left=ox+'px';e.style.top=oy+'px';e.classList.add('hold');e.onpointermove=m=>{e.style.left=ox+m.clientX-sx+'px';e.style.top=oy+m.clientY-sy+'px'};e.onpointerup=()=>{e.classList.remove('hold');e.onpointermove=null;burst(e.getBoundingClientRect().left+15,e.getBoundingClientRect().top+15,10)}}});
-// lagu
-$('#mus').onclick=()=>{const o=$('#sp').classList.toggle('on');$('#mus').setAttribute('aria-expanded',o)};
+// lagu: mulai di ketukan pertama, tombol untuk jeda/putar
+const au=$('#au'),mb=$('#mus');
+const ui=()=>{mb.textContent=au.paused?'🎵 our song':'⏸ jeda lagu';mb.setAttribute('aria-pressed',!au.paused)};
+const play=()=>au.play().catch(()=>{});
+au.onplay=au.onpause=ui;
+au.onerror=()=>toast('File lagunya belum ada di music/song.mp3');
+addEventListener('click',e=>{if(!e.target.closest('#mus,#mic'))play()},{once:true,capture:true});
+mb.onclick=()=>{if(au.error)toast('File lagunya belum ada di music/song.mp3');else au.paused?play():au.pause()};
 go(0);
