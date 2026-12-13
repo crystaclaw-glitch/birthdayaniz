@@ -1,5 +1,5 @@
 // ✏️ UBAH DI SINI SAJA: semua tampilan umur & nama otomatis ikut berubah
-const BIRTHDAY_CONFIG={name:"Sayang",age:20,nickname:"My Favorite Girl",birthdayMessage:"Another beautiful chapter begins."};
+const BIRTHDAY_CONFIG={name:"Annisa",age:20,nickname:"My Dearest Friend",birthdayMessage:"Another beautiful chapter begins."};
 const A=BIRTHDAY_CONFIG.age,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],rnd=a=>a[Math.random()*a.length|0],vib=n=>navigator.vibrate&&navigator.vibrate(n);
 $$('[data-age]').forEach(e=>e.textContent=A);$$('[data-name]').forEach(e=>e.textContent=BIRTHDAY_CONFIG.name);$$('[data-nick]').forEach(e=>e.textContent=BIRTHDAY_CONFIG.nickname);
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t.h);t.h=setTimeout(()=>t.classList.remove('show'),3000)}
@@ -23,7 +23,7 @@ $('#num').onclick=e=>{const n=$('#num');n.classList.remove('bn');void n.offsetWi
 // slide 2 calendar
 const now=new Date(),dm=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),fd=new Date(now.getFullYear(),now.getMonth(),1).getDay();
 $('#mo').textContent=now.toLocaleDateString('id-ID',{month:'long',year:'numeric'});
-const MS=['Hari ini kamu cukup. Titik. 💗','Ada seseorang yang diam-diam bersyukur kamu ada.','Kamu lebih kuat dari hari kemarin.','Istirahat itu bukan menyerah.','Semesta sedang menyiapkan sesuatu yang manis untukmu.','Senyummu mengubah suasana ruangan.','Tidak apa-apa kalau hari ini pelan-pelan.','Kamu dicintai, bahkan di hari-hari biasa.'];
+const MS=['Hari ini kamu cukup. Titik. 💗','Ada banyak sekali orang yang bersyukur kamu ada.','Kamu lebih kuat dari hari kemarin.','Istirahat itu bukan menyerah.','Semesta akan selalu berpihak padamu.','Di pertahanin yaa senyum nya.','Tidak apa-apa kalau hari ini pelan-pelan.','Kamu dicintai, bahkan di hari-hari biasa.'];
 let g='';['M','S','S','R','K','J','S'].forEach(d=>g+=`<span class="w">${d}</span>`);for(let i=0;i<fd;i++)g+='<span class="w"></span>';for(let d=1;d<=dm;d++)g+=`<span ${d==now.getDate()?'class="td" data-td':''}>${d}</span>`;$('#gr').innerHTML=g;
 $$('#gr span:not(.w)').forEach(s=>s.onclick=e=>{if(s.hasAttribute('data-td')){mid();toast('💌 Hari ini adalah harimu. Dunia sedang berpesta diam-diam untukmu.')}else{toast(rnd(MS));pop(e.clientX,e.clientY,'♥')}});
 $('#hb').onclick=()=>{toast('The sweetest soul, versi ke-'+A+' 🌹');burst(innerWidth/2,innerHeight/2,40)};
@@ -39,7 +39,7 @@ $$('[data-t]').forEach(e=>e.addEventListener('click',ev=>{toast(e.dataset.t);pop
 $('#hw').onclick=e=>{$('.hp').classList.toggle('col');burst(e.clientX,e.clientY,40);toast($('.hp').classList.contains('col')?'Film selesai dicuci: warna aslimu muncul 🎞️':'Kembali ke hitam putih klasik 🎞️')};
 $('#hs').onclick=e=>{burst(e.clientX,e.clientY,70);toast('Forever young, selamanya muda di hatiku ♡')};
 // slide 5 envelope
-const LETTER=`Untuk ${BIRTHDAY_CONFIG.name}, kesayanganku.\n\nKalau kamu membaca ini, berarti satu tahun lagi sudah berhasil kamu lewati. Aku ingin kamu tahu bahwa aku bangga sekali padamu: pada caramu bertahan di hari-hari yang berat, pada caramu tetap baik walau dunia tidak selalu baik, dan pada caramu mencintai dengan tulus.\n\nTerima kasih sudah ada. Semoga di usia ${A} ini kamu lebih sayang pada dirimu sendiri, lebih banyak tertawa, dan lebih sering dipeluk oleh hal-hal baik. Apa pun yang terjadi, aku di sini.\n\nSelamat ulang tahun, ${BIRTHDAY_CONFIG.nickname}. ♡`;
+const LETTER=`Untuk ${BIRTHDAY_CONFIG.name}, si cantik.\n\nHappy birthday, my dearest friend. Please never think that you’re not enough just because love hasn’t been kind to you. You have so much love to give, and you deserve someone who knows how to appreciate every little thing about you.\n\nJangan pernah membandingkan diri kamu dengan seseorang dari masa lalunya, because someone choosing to go back doesn’t mean you were never worth choosing. \n\n Sometimes, people just don’t know how to value a good heart, and that’s their loss, not yours. I hope you never get tired of believing in love, but more importantly, I hope you never get tired of loving yourself. Someday, you’ll meet someone who makes you realize that love isn’t supposed to leave you questioning your worth. \n\n Until then, please remember that you’re more than enough, always have been, and always will be. I love you, and you deserve all the beautiful things this world has to offer.\n\nSelamat ulang tahun, ${BIRTHDAY_CONFIG.nickname}. ♡`;
 $('#lb').innerHTML=LETTER.split('\n\n').map(p=>`<p style="margin-bottom:10px">${p}</p>`).join('');
 $('#seal').onclick=e=>{e.stopPropagation();$('#env').classList.add('open');burst(e.clientX,e.clientY,40);$('#et').textContent='ketuk suratnya untuk membaca 📖'};
 $('#lt').onclick=e=>{if($('#env').classList.contains('open')){e.stopPropagation();$('#lm').classList.add('on');mid()}};
