@@ -1,7 +1,7 @@
 // ✏️ UBAH DI SINI SAJA: semua tampilan umur & nama otomatis ikut berubah
-const BIRTHDAY_CONFIG={name:"Annisa",age:20,nickname:"My Dearest Friend",birthdayMessage:"Another beautiful chapter begins."};
+const BIRTHDAY_CONFIG={name:"Annisa",fullName:"Annisa Pirdayani",age:20,birthDate:{day:14,month:12,year:2026},nickname:"My Dearest Friend",birthdayMessage:"Another beautiful chapter begins."};
 const A=BIRTHDAY_CONFIG.age,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],rnd=a=>a[Math.random()*a.length|0],vib=n=>navigator.vibrate&&navigator.vibrate(n);
-$$('[data-age]').forEach(e=>e.textContent=A);$$('[data-name]').forEach(e=>e.textContent=BIRTHDAY_CONFIG.name);$$('[data-nick]').forEach(e=>e.textContent=BIRTHDAY_CONFIG.nickname);
+$$('[data-age]').forEach(e=>e.textContent=A);$$('[data-full]').forEach(e=>e.textContent=BIRTHDAY_CONFIG.fullName);$$('[data-name]').forEach(e=>e.textContent=BIRTHDAY_CONFIG.name);$$('[data-nick]').forEach(e=>e.textContent=BIRTHDAY_CONFIG.nickname);
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t.h);t.h=setTimeout(()=>t.classList.remove('show'),3000)}
 // confetti
 const cv=$('#cf'),x=cv.getContext('2d');let Q=[],run=0;const rs=()=>{cv.width=innerWidth;cv.height=innerHeight};rs();addEventListener('resize',rs);
@@ -21,11 +21,11 @@ let tx=0;addEventListener('touchstart',e=>tx=e.target.closest('.dg,#lm')?null:e.
 function countUp(){const nv=$('#nv'),t0=performance.now();(function f(t){const p=Math.min((t-t0)/1500,1);nv.textContent=Math.round(A*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
 $('#num').onclick=e=>{const n=$('#num');n.classList.remove('bn');void n.offsetWidth;n.classList.add('bn');burst(e.clientX,e.clientY,50);vib(20);if(e.target.closest('#cut'))toast(BIRTHDAY_CONFIG.birthdayMessage+' ✨')};
 // slide 2 calendar
-const now=new Date(),dm=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),fd=new Date(now.getFullYear(),now.getMonth(),1).getDay();
+const BD=BIRTHDAY_CONFIG.birthDate,now=new Date(BD.year,BD.month-1,BD.day),dm=new Date(BD.year,BD.month,0).getDate(),fd=new Date(BD.year,BD.month-1,1).getDay();
 $('#mo').textContent=now.toLocaleDateString('id-ID',{month:'long',year:'numeric'});
 const MS=['Hari ini kamu cukup. Titik. 💗','Ada banyak sekali orang yang bersyukur kamu ada.','Kamu lebih kuat dari hari kemarin.','Istirahat itu bukan menyerah.','Semesta akan selalu berpihak padamu.','Di pertahanin yaa senyum nya.','Tidak apa-apa kalau hari ini pelan-pelan.','Kamu dicintai, bahkan di hari-hari biasa.'];
 let g='';['M','S','S','R','K','J','S'].forEach(d=>g+=`<span class="w">${d}</span>`);for(let i=0;i<fd;i++)g+='<span class="w"></span>';for(let d=1;d<=dm;d++)g+=`<span ${d==now.getDate()?'class="td" data-td':''}>${d}</span>`;$('#gr').innerHTML=g;
-$$('#gr span:not(.w)').forEach(s=>s.onclick=e=>{if(s.hasAttribute('data-td')){mid();toast('💌 Hari ini adalah harimu. Dunia sedang berpesta diam-diam untukmu.')}else{toast(rnd(MS));pop(e.clientX,e.clientY,'♥')}});
+$$('#gr span:not(.w)').forEach(s=>s.onclick=e=>{if(s.hasAttribute('data-td')){mid();toast('💌 14 Desember adalah harimu. Dunia sedang berpesta diam-diam untukmu.')}else{toast(rnd(MS));pop(e.clientX,e.clientY,'♥')}});
 $('#hb').onclick=()=>{toast('The sweetest soul, versi ke-'+A+' 🌹');burst(innerWidth/2,innerHeight/2,40)};
 // slide 3 wish
 const cake=$('#cake');let lit=0;
@@ -40,7 +40,6 @@ $('#hw').onclick=e=>{$('.hp').classList.toggle('col');burst(e.clientX,e.clientY,
 $('#hs').onclick=e=>{burst(e.clientX,e.clientY,70);toast('Forever young, selamanya muda di hatiku ♡')};
 // slide 5 envelope
 const LETTER=`Untuk ${BIRTHDAY_CONFIG.name}, si cantik.\n\nHappy birthday, my dearest friend. Please never think that you’re not enough just because love hasn’t been kind to you. You have so much love to give, and you deserve someone who knows how to appreciate every little thing about you.\n\nJangan pernah membandingkan diri kamu dengan seseorang dari masa lalunya, because someone choosing to go back doesn’t mean you were never worth choosing. \n\n Sometimes, people just don’t know how to value a good heart, and that’s their loss, not yours. I hope you never get tired of believing in love, but more importantly, I hope you never get tired of loving yourself. Someday, you’ll meet someone who makes you realize that love isn’t supposed to leave you questioning your worth. \n\n Until then, please remember that you’re more than enough, always have been, and always will be. I love you, and you deserve all the beautiful things this world has to offer.\n\nSelamat ulang tahun, ${BIRTHDAY_CONFIG.nickname}. ♡`;
-$('#lb').innerHTML=LETTER.split('\n\n').map(p=>`<p style="margin-bottom:10px">${p}</p>`).join('');
 $('#seal').onclick=e=>{e.stopPropagation();$('#env').classList.add('open');burst(e.clientX,e.clientY,40);$('#et').textContent='ketuk suratnya untuk membaca 📖'};
 $('#lt').onclick=e=>{if($('#env').classList.contains('open')){e.stopPropagation();$('#lm').classList.add('on');mid()}};
 $('#lx').onclick=()=>$('#lm').classList.remove('on');$('#lm').onclick=e=>{if(e.target.id=='lm')$('#lm').classList.remove('on')};
@@ -62,4 +61,6 @@ $('#lk').onclick=e=>{const l=$('#lk');l.classList.toggle('open');if(l.classList.
 $$('.cds i').forEach(i=>i.onclick=e=>{i.classList.toggle('off');if(i.classList.contains('off'))toast('Satu doa lagi terkirim 🕯️')});
 // draggable stickers
 $$('.dg').forEach(e=>{let sx,sy,ox,oy;e.onpointerdown=v=>{v.stopPropagation();e.setPointerCapture(v.pointerId);sx=v.clientX;sy=v.clientY;ox=e.offsetLeft;oy=e.offsetTop;e.style.right='auto';e.style.bottom='auto';e.style.left=ox+'px';e.style.top=oy+'px';e.classList.add('hold');e.onpointermove=m=>{e.style.left=ox+m.clientX-sx+'px';e.style.top=oy+m.clientY-sy+'px'};e.onpointerup=()=>{e.classList.remove('hold');e.onpointermove=null;burst(e.getBoundingClientRect().left+15,e.getBoundingClientRect().top+15,10)}}});
+// lagu
+$('#mus').onclick=()=>{const o=$('#sp').classList.toggle('on');$('#mus').setAttribute('aria-expanded',o)};
 go(0);
